@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" role="img" aria-label="카드는 결제창을 닫는 순간 서버 검증만으로 결제가 확정되지만, 가상계좌는 발급 웹훅으로 입금 대기 상태가 되고 며칠 뒤 입금 웹훅이 와야 확정되며 입금이 없으면 기한 만료로 남는다" style="max-width:100%;height:auto">
+<svg font-family="Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" role="img" aria-label="카드는 결제창을 닫는 순간 서버 검증만으로 결제가 확정되지만, 가상계좌는 발급 웹훅으로 입금 대기 상태가 되고 며칠 뒤 입금 웹훅이 와야 확정되며 입금이 없으면 기한 만료로 남는다" style="max-width:100%;height:auto">
   <rect x="0" y="0" width="700" height="340" rx="8" fill="#FDFCFA"/>
   <defs>
     <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -44,7 +44,7 @@
     <text x="225" y="166">발급 웹훅 · ready</text>
     <text x="225" y="192" opacity=".7">계좌번호만 나와요</text>
     <text x="480" y="166">입금 웹훅 · paid</text>
-    <text x="480" y="192" opacity=".7">며칠 뒤예요</text>
+    <text x="480" y="192" opacity=".7">입금하면 와요</text>
   </g>
   <text x="374" y="228" font-size="11" fill="#e8590c" font-weight="600">돈이 안 들어오면</text>
 
