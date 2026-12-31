@@ -14,7 +14,7 @@
 <figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>[b'INCRBY', b'counter', b'1']</span></span></code></pre></figure>
 <p><code>redis-py</code>는 <code>incr(&quot;counter&quot;)</code>를 <code>INCRBY counter 1</code>로 바꿔 보내는데, 답으로 온 목록이 바로 이 명령이었어요. 보낸 명령이 왜 답으로 돌아왔을까요?</p>
 <h2 id="연결이-자기-소켓으로-되돌아오는-과정">연결이 자기 소켓으로 되돌아오는 과정<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#연결이-자기-소켓으로-되돌아오는-과정" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
-<p>TCP 연결에는 도착 포트뿐 아니라 출발 포트도 있는데, 출발 포트는 보통 운영체제가 정해진 범위에서 골라 줘요. 맥의 범위는 49152~65535이고, 시험용 Redis는 마침 이 범위 안인 55611 포트에 떠 있었어요. 그래서 연결이 아래처럼 두 갈래로 나뉠 수 있어요.</p>
+<p>TCP 연결에는 도착 포트뿐 아니라 출발 포트도 있는데, 출발 포트는 보통 운영체제가 정해진 범위에서 골라 줘요. 맥의 범위는 49152~65535이고, 시험용 Redis는 마침 이 범위 안인 55611 포트에 떠 있었어요. 그래서 연결이 아래 그림처럼 두 가지로 이어질 수 있어요.</p>
 <p><img src=".././images/localhost-tcp-self-connect-redis-flow.svg" alt="localhost로 연결할 때 보통은 ::1에서 거절된 뒤 127.0.0.1의 Redis로 가고, 드물게 출발 포트가 도착 포트와 같으면 자기 소켓으로 되돌아오는 흐름"/></p>
 <ol>
 <li><code>localhost</code>는 이 맥에서 IPv6 주소 <code>::1</code>과 IPv4 주소 <code>127.0.0.1</code> 두 개를 뜻해요. <code>redis-py</code>는 <code>::1</code>부터 연결해 봐요.</li>
@@ -22,7 +22,7 @@
 <li>드물게 운영체제가 고른 출발 포트가 마침 55611일 때가 있어요. 그러면 출발과 도착이 모두 <code>::1</code>의 55611 포트인 연결이 돼요.</li>
 <li>출발과 도착이 같으면 앱이 보낸 연결 요청이 같은 소켓으로 돌아와요. 운영체제는 이것을 상대가 동시에 건 연결 요청으로 다뤄요. TCP는 <a href="https://www.rfc-editor.org/rfc/rfc9293#section-3.5" class="external external-link">양쪽이 동시에 거는 연결<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>을 허용해서, 받는 서버가 없어도 연결이 맺어져요.</li>
 </ol>
-<p>이렇게 맺어진 연결을 이 글에서는 자기 연결이라고 부를게요. 자기 연결에 쓴 내용은 그대로 자기에게 돌아오는데, Redis에 보내는 명령은 문자열 목록 형식이라서 답으로 읽으면 목록이 돼요.</p>
+<p>이렇게 자기 자신과 맺어진 연결을 자기 연결(self-connect)이라고 해요. 자기 연결에 쓴 내용은 그대로 자기에게 돌아오는데, Redis에 보내는 명령은 문자열 목록 형식이라서 답으로 읽으면 목록이 돼요.</p>
 <p>연결 풀(만든 연결을 보관했다가 다시 쓰는 곳)이 이 연결을 보관하면 문제가 한 번으로 끝나지 않아요. 연결이 끊길 때까지, 그 연결을 빌려 쓰는 호출은 모두 자기가 보낸 명령을 답으로 받아요.</p>
 <h2 id="직접-재현하기">직접 재현하기<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#직접-재현하기" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
 <p>출발 포트를 도착 포트와 같게 지정하면 우연을 기다리지 않아도 돼요. 아래 코드는 Redis 없이 파이썬만으로 돌아가요.</p>
