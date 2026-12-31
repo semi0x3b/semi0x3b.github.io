@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="설정 창의 디자인과 실제 화면. 안내 문구와 수정 버튼의 자리가 다르다." font-family="Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect x="0" y="0" width="420" height="300" rx="8" fill="#FDFCFA"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2b2b2b"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/></marker></defs>
+<text x="110" y="30" font-size="13" font-weight="600" text-anchor="middle" fill="#2b2b2b">디자인</text>
+<rect x="20" y="44" width="180" height="236" rx="6" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="34" y="82" font-size="12" font-weight="600" text-anchor="start" fill="#2b2b2b">안내 문구</text>
+<rect x="34" y="98" width="70" height="28" rx="6" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="69" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="#2b2b2b">탭 1</text>
+<rect x="110" y="98" width="70" height="28" rx="6" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="145" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="#2b2b2b">탭 2</text>
+<rect x="34" y="142" width="152" height="80" rx="6" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="110" y="186" font-size="12" font-weight="400" text-anchor="middle" fill="#2b2b2b">입력칸</text>
+<rect x="34" y="234" width="70" height="30" rx="6" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="69" y="253" font-size="12" font-weight="600" text-anchor="middle" fill="#2b2b2b">수정</text>
+<text x="310" y="30" font-size="13" font-weight="600" text-anchor="middle" fill="#2b2b2b">실제 화면</text>
+<rect x="220" y="44" width="180" height="236" rx="6" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="234" y="128" font-size="12" font-weight="600" text-anchor="start" fill="#e8590c">안내 문구</text>
+<rect x="234" y="62" width="70" height="28" rx="6" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="269" y="80" font-size="12" font-weight="400" text-anchor="middle" fill="#2b2b2b">탭 1</text>
+<rect x="310" y="62" width="70" height="28" rx="6" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="345" y="80" font-size="12" font-weight="400" text-anchor="middle" fill="#2b2b2b">탭 2</text>
+<rect x="234" y="142" width="152" height="80" rx="6" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="310" y="186" font-size="12" font-weight="400" text-anchor="middle" fill="#2b2b2b">입력칸</text>
+<rect x="316" y="234" width="70" height="30" rx="6" fill="none" stroke="#e8590c" stroke-width="1.5"/>
+<text x="351" y="253" font-size="12" font-weight="600" text-anchor="middle" fill="#e8590c">수정</text>
+</svg>
