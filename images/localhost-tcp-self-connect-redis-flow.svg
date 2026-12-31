@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 390" role="img" aria-label="앱이 localhost:55611로 연결하면 먼저 받는 서버가 없는 [::1]:55611을 부른다. 보통은 거절되어 127.0.0.1:55611의 Redis로 가고 숫자를 받는다. 드물게 출발 포트가 55611이면 앱의 소켓으로 되돌아와 보낸 명령이 답으로 돌아온다." font-family="Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="420" height="390" fill="#FDFCFA"/>
+
+  <rect x="110" y="16" width="200" height="48" rx="4" fill="#FDFCFA" stroke="#2b2b2b" class="box"/>
+  <text x="210" y="36" font-size="13" font-weight="600" fill="#2b2b2b" text-anchor="middle">앱</text>
+  <text x="210" y="54" font-size="12" fill="#2b2b2b" fill-opacity=".7" text-anchor="middle">localhost:55611로 연결</text>
+
+  <path d="M210,64 L210,108" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="218" y="90" font-size="12" fill="#2b2b2b">IPv6부터 시도</text>
+
+  <rect x="110" y="110" width="200" height="48" rx="4" fill="#FDFCFA" stroke="#2b2b2b" class="box"/>
+  <text x="210" y="130" font-size="13" font-weight="600" fill="#2b2b2b" text-anchor="middle">[::1]:55611</text>
+  <text x="210" y="148" font-size="12" fill="#2b2b2b" fill-opacity=".7" text-anchor="middle">받는 서버 없음</text>
+
+  <path d="M150,158 L150,190 L108,190 L108,238" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="100" y="180" font-size="12" fill="#2b2b2b" text-anchor="end">보통: 거절</text>
+  <path d="M270,158 L270,190 L312,190 L312,238" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="280" y="180" font-size="12" font-weight="600" fill="#e8590c">드물게: 출발도 55611</text>
+
+  <rect x="16" y="240" width="184" height="48" rx="4" fill="#FDFCFA" stroke="#2b2b2b" class="box"/>
+  <text x="108" y="260" font-size="13" font-weight="600" fill="#2b2b2b" text-anchor="middle">127.0.0.1:55611</text>
+  <text x="108" y="278" font-size="12" fill="#2b2b2b" fill-opacity=".7" text-anchor="middle">Redis</text>
+
+  <rect x="220" y="240" width="184" height="48" rx="4" fill="#FDFCFA" stroke="#e8590c" stroke-width="1.5" class="box"/>
+  <text x="312" y="260" font-size="13" font-weight="600" fill="#e8590c" text-anchor="middle">앱의 소켓으로 되돌아옴</text>
+  <text x="312" y="278" font-size="12" fill="#2b2b2b" fill-opacity=".7" text-anchor="middle">출발과 도착이 같은 연결</text>
+
+  <path d="M108,288 L108,336" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="116" y="316" font-size="12" fill="#2b2b2b">INCR의 답</text>
+  <path d="M312,288 L312,336" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="320" y="316" font-size="12" fill="#2b2b2b">INCR의 답</text>
+
+  <text x="108" y="358" font-size="13" font-weight="600" fill="#2b2b2b" text-anchor="middle">1</text>
+  <text x="312" y="358" font-size="13" font-weight="600" fill="#e8590c" text-anchor="middle">[b'INCRBY', b'counter', b'1']</text>
+</svg>
