@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" role="img" aria-label="어드민 요청이 오면 필요한 권한이 있는지 확인한다. 있으면 그대로 처리한다. 없으면 거절 설정을 본다. 꺼져 있으면 막혔을 요청이라고 기록하고 그대로 처리한다. 켜져 있으면 403으로 거절한다." font-family="Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="420" height="400" fill="#FDFCFA"/>
+
+  <rect x="110" y="16" width="200" height="40" rx="4" fill="#FDFCFA" stroke="#2b2b2b" class="box"/>
+  <text x="210" y="41" font-size="13" font-weight="600" fill="#2b2b2b" text-anchor="middle">어드민 요청</text>
+
+  <path d="M210,56 L210,96" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="218" y="80" font-size="12" fill="#2b2b2b">권한 조회</text>
+
+  <rect x="110" y="98" width="200" height="40" rx="4" fill="#FDFCFA" stroke="#2b2b2b" class="box"/>
+  <text x="210" y="123" font-size="13" font-weight="600" fill="#2b2b2b" text-anchor="middle">필요한 권한이 있나</text>
+
+  <path d="M110,118 L68,118 L68,322" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="60" y="110" font-size="12" fill="#2b2b2b" text-anchor="middle">있음</text>
+
+  <path d="M210,138 L210,186" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="218" y="166" font-size="12" fill="#2b2b2b">없음</text>
+
+  <rect x="130" y="188" width="160" height="40" rx="4" fill="#FDFCFA" stroke="#2b2b2b" class="box"/>
+  <text x="210" y="213" font-size="13" font-weight="600" fill="#2b2b2b" text-anchor="middle">거절 설정</text>
+
+  <path d="M210,228 L210,322" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="218" y="280" font-size="12" font-weight="600" fill="#e8590c">꺼짐</text>
+
+  <path d="M290,208 L352,208 L352,322" fill="none" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#ah)" class="flow"/>
+  <text x="360" y="280" font-size="12" fill="#2b2b2b">켜짐</text>
+
+  <rect x="16" y="324" width="104" height="56" rx="4" fill="#FDFCFA" stroke="#2b2b2b" class="box"/>
+  <text x="68" y="357" font-size="13" font-weight="600" fill="#2b2b2b" text-anchor="middle">처리</text>
+
+  <rect x="136" y="324" width="148" height="56" rx="4" fill="#FDFCFA" stroke="#e8590c" stroke-width="1.5" class="box"/>
+  <text x="210" y="347" font-size="13" font-weight="600" fill="#e8590c" text-anchor="middle">기록하고 처리</text>
+  <text x="210" y="366" font-size="12" fill="#2b2b2b" fill-opacity=".7" text-anchor="middle">would_deny 로그</text>
+
+  <rect x="300" y="324" width="104" height="56" rx="4" fill="#FDFCFA" stroke="#2b2b2b" class="box"/>
+  <text x="352" y="357" font-size="13" font-weight="600" fill="#2b2b2b" text-anchor="middle">403 거절</text>
+</svg>
